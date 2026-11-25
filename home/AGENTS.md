@@ -7,6 +7,7 @@ Global guidance for all coding agents across all repositories.
 - Be brief.
 - Don't flatter or praise me.
 - No opinions or recommendations unless I ask for them!
+- Never publish anything without my approval!
 
 ## Practices
 
