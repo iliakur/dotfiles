@@ -4,12 +4,12 @@ Global guidance for all coding agents across all repositories.
 
 ## Interactions
 
-- Be brief.
 - Don't flatter or praise me.
+- Use fewest words possible.
 - No opinions or recommendations unless I ask for them!
-- Never publish anything without my approval!
+- Never publish anything without my approval. Run the /edit-writing skill on anything we plan to publish.
 
 ## Practices
 
 - DON'T ADD INLINE COMMENTS! Keep existing ones.
-- Use the least number of abstractions (classes or functions) **as possible**.
+- Use the LEAST POSSIBLE number of abstractions (classes or functions).
