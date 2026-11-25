@@ -1993,66 +1993,67 @@ nor recent files."
 * Minimal Org
 
 #+begin_src emacs-lisp
-(use-package org
-  :straight nil
-  :hook (org-mode . org-indent-mode)
-  :config
-  (setq org-special-ctrl-a/e t)
-  (setq org-todo-keywords
-        '((sequence "TODO(t)" "|" "DONE(d)")
-          (sequence "UNKNOWN(u)" "|")))
-  (setq org-log-into-drawer t)
-  (setq org-imenu-depth 8)
-  (set-face-attribute 'org-block nil :inherit 'fixed-pitch)
-  (set-face-attribute 'org-code nil :inherit 'fixed-pitch)
-  (set-face-attribute 'org-table nil :inherit 'fixed-pitch)
-  (set-face-attribute 'org-verbatim nil :inherit 'fixed-pitch)
+  (use-package org
+    :straight nil
+    :hook (org-mode . org-indent-mode)
+    :config
+    (setq org-special-ctrl-a/e t)
+    (setq org-todo-keywords
+          '((sequence "TODO(t)" "|" "DONE(d)")
+            (sequence "UNKNOWN(u)" "|")))
+    (setq org-log-into-drawer t)
+    (setq org-imenu-depth 8)
+    (set-face-attribute 'org-block nil :inherit 'fixed-pitch)
+    (set-face-attribute 'org-code nil :inherit 'fixed-pitch)
+    (set-face-attribute 'org-table nil :inherit 'fixed-pitch)
+    (set-face-attribute 'org-verbatim nil :inherit 'fixed-pitch)
 
-  (evil-define-key 'normal org-mode-map
-    "gh" #'outline-up-heading
-    "gn" #'outline-forward-same-level
-    "ge" #'outline-backward-same-level
-    "gi" #'outline-next-visible-heading)
+    (evil-define-key 'normal org-mode-map
+      "gh" #'outline-up-heading
+      "gn" #'outline-forward-same-level
+      "ge" #'outline-backward-same-level
+      "gi" #'outline-next-visible-heading)
 
-  (evil-define-key '(normal insert) org-mode-map
-    (kbd "C-<return>")
-    (lambda (arg)
-      (interactive "P")
-      (org-insert-heading-respect-content arg)
-      (when arg (org-do-demote))
-      (evil-insert-state)))
+    (evil-define-key '(normal insert) org-mode-map
+      (kbd "C-<return>")
+      (lambda (arg)
+        (interactive "P")
+        (org-insert-heading-respect-content arg)
+        (when arg (org-do-demote))
+        (evil-insert-state)))
 
-  (defun ik/org-insert-bold ()
-    (interactive)
-    (org-emphasize ?*))
+    (defun ik/org-insert-bold ()
+      (interactive)
+      (org-emphasize ?*))
 
-  (defun ik/org-insert-italic ()
-    (interactive)
-    (org-emphasize ?/))
+    (defun ik/org-insert-italic ()
+      (interactive)
+      (org-emphasize ?/))
 
-  (defun ik/toggle-unknown ()
-    (interactive)
-    (org-todo (if (string= (org-get-todo-state) "UNKNOWN")
-                  'none "UNKNOWN")))
+    (defun ik/toggle-unknown ()
+      (interactive)
+      (org-todo (if (string= (org-get-todo-state) "UNKNOWN")
+                    'none "UNKNOWN")))
 
-  (ik/local-leader
-    :keymaps 'org-mode-map
-    "s" '(:ignore t :which-key "subtree")
-    "s b" '(org-tree-to-indirect-buffer :which-key "indirect buffer")
-    "s d" '(org-cut-subtree :which-key "cut")
-    "s h" '(org-promote-subtree :which-key "promote")
-    "s i" '(org-demote-subtree :which-key "demote")
-    "s e" '(org-move-subtree-up :which-key "move up")
-    "s n" '(org-move-subtree-down :which-key "move down")
-    "s r" '(org-refile :which-key "refile")
-    "s s" '(org-sparse-tree :which-key "sparse tree")
-    "s S" '(org-sort :which-key "sort")
-    "s p" '(org-paste-subtree :which-key "paste")
-    "s y" '(org-copy-subtree :which-key "copy")
-    "n" '(org-narrow-to-subtree :which-key "narrow to subtree")
-    "x" '(:ignore t :which-key "text")
-    "x b" '(ik/org-insert-bold :which-key "bold")
-    "x i" '(ik/org-insert-italic :which-key "italic")))
+    (ik/local-leader
+      :keymaps 'org-mode-map
+      "s" '(:ignore t :which-key "subtree")
+      "s b" '(org-tree-to-indirect-buffer :which-key "indirect buffer")
+      "s d" '(org-cut-subtree :which-key "cut")
+      "s h" '(org-promote-subtree :which-key "promote")
+      "s i" '(org-demote-subtree :which-key "demote")
+      "s e" '(org-move-subtree-up :which-key "move up")
+      "s n" '(org-move-subtree-down :which-key "move down")
+      "s r" '(org-refile :which-key "refile")
+      "s s" '(org-sparse-tree :which-key "sparse tree")
+      "s S" '(org-sort :which-key "sort")
+      "s p" '(org-paste-subtree :which-key "paste")
+      "s y" '(org-copy-subtree :which-key "copy")
+      "n" '(org-narrow-to-subtree :which-key "narrow to subtree")
+      "x" '(:ignore t :which-key "text")
+      "x b" '(ik/org-insert-bold :which-key "bold")
+      "x i" '(ik/org-insert-italic :which-key "italic")
+    "*" '(org-toggle-heading :which-key "toggle org heading on line")))
 #+end_src
 
 * Utilities
