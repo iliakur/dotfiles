@@ -1952,6 +1952,13 @@ nor recent files."
   :mode "\\.cue\\'")
 #+end_src
 
+** Clojure
+
+#+begin_src emacs-lisp
+(use-package clojure-mode
+  :mode ("\\.clj\\'" "\\.cljs\\'" "\\.cljc\\'" "\\.edn\\'"))
+#+end_src
+
 * Markdown
 
 #+begin_src emacs-lisp
