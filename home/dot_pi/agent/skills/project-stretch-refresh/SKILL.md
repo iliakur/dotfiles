@@ -5,8 +5,10 @@ description: Refresh the state of the Agent Integrations Project Stretch cards (
 
 Read https://datadoghq.atlassian.net/browse/AI-7330 and its child cards that are in progress.
 For each card update its state based on the breadcrumb comments.
-Also read the #project-stretch-org-migration slack channel and incorporate any new developments there into the status.
-Don't post anything, show me the drafts after running /edit-writing on them.
+Also read the following slack channels and incorporate any new developments there into the status.
+- #project-stretch-org-migration
+- #project-stretch-integrations
+- #agent-fa-stretch
 
 # Gotchas
 
