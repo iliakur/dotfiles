@@ -170,6 +170,7 @@ Each entry must include:
 - First paragraph: exactly one sentence describing the problem.
 - Second paragraph (only when an example is available): a concrete confirming example with explicit primitive inputs and observed vs expected behavior.
 - Third paragraph: the proposed fix.
+- Phrase `ambiguity` findings' first paragraph as a question ("Should the docstring spell out X? It currently claims Y, but Z.").
 
 Use `GitHub comment:` as the single source of truth for posting text; do not duplicate a separate prose critique outside this section.
 
@@ -186,7 +187,8 @@ Do not leave comments unanchored when an anchor is available.
 
 If asked to post review:
 - post inline comments with input/output examples first (each as a diff-aware, file+line anchored comment), using the already-edited `GitHub comment:` text
-- then submit the overall review using only the verdict the user explicitly specified (`COMMENT`, `REQUEST_CHANGES`, or `APPROVE`)
+- before submitting the review, prompt the user for the review body; by default the body should be empty. NEVER write the review body yourself.
+- submit the overall review using only the verdict the user explicitly specified (`COMMENT`, `REQUEST_CHANGES`, or `APPROVE`)
 - do not choose or recommend the verdict yourself; if the user did not specify one, ask for it
 
 ## Minimum artifact set
